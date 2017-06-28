@@ -24,16 +24,27 @@
 
  ## This is again my model
    `sequence_input = Input(shape=(MAX_SEQUENCE_LENGTH,),dtype='int32')`
+
     `embedded_sequences = embeddings_layer(sequence_input)`
+
     `l_gru = Bidirectional(GRU(100,return_sequences=True))(embedded_sequences)`
+
     `word_level_preds = TimeDistributed(Dense(8,activation='softmax'))(l_gru)`
+
     `print(type(word_level_preds),word_level_preds)`
+
     `word_preds = Lambda(lambda x: K.mean(x,axis=1))(word_level_preds)`
+
     `#word_preds = K.mean(word_level_preds,axis=1)`
+
     `#word_preds = meanLayer(8)(word_level_preds)`
+
     `print(type(word_preds))`
+
     `#print(type(word_level_preds))`
+
     `model = Model(sequence_input, word_preds)`
+
   ### as you can see 
      1. first I want to use K.mean(word_level_preds,axis=1) directly to get the average value of word_level_preds which is a keras Tensor. However an error arose:  TypeError: Output tensors to a Model must be Keras tensors. Found: Tensor('Mean 0',(?,8))
      2. I dig in github and found lambda layer may help, so I wrote one: word_preds = Lambda(lambda x: K.mean(x,axis=1))(word_level_preds),it works!
