@@ -1,16 +1,25 @@
 # how to get the hidden layer output of keras layers
   ## This is my model
     `sequence_input = Input(shape=(MAX_SEQUENCE_LENGTH,),dtype='int32')`
+
     `embedded_sequences = embeddings_layer(sequence_input)`
+
     `l_gru = Bidirectional(GRU(100,return_sequences=True))(embedded_sequences)`
+
     `word_level_preds = TimeDistributed(Dense(8,activation='softmax'))(l_gru)`
+
     `model = Model(sequence_input, word_level_preds)`
 
     `print(model.summary())`
-    `#an example to get the output of layer2 given data X_train[0]`
+
+    ### an example to get the output of layer2 given data X_train[0]
+
     `l_gru_f = K.function([model.layers[0].input], [model.layers[2].output])`
+
     `rnns = l_gru_f([np.reshape(X_train[0])])`
-    `#the type of rnns is list, means you can use numpy techniques to deal with it`
+
+    ### the type of rnns is list, means you can use numpy techniques to deal with it
+
 # how to deal with a tensor produced by a keras layer
 
  ## This is again my model
