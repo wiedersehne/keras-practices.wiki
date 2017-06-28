@@ -46,7 +46,9 @@
     `model = Model(sequence_input, word_preds)`
 
   ### as you can see 
-     1. first I want to use K.mean(word_level_preds,axis=1) directly to get the average value of word_level_preds which is a keras Tensor. However an error arose:  TypeError: Output tensors to a Model must be Keras tensors. Found: Tensor('Mean 0',(?,8))
+     1. first I want to use K.mean(word_level_preds,axis=1) directly to get the average value of word_level_preds 
+      which is a keras Tensor. However an error arose:  TypeError: Output tensors to a Model must be Keras tensors. 
+      Found: Tensor('Mean 0',(?,8))
      2. I dig in github and found lambda layer may help, so I wrote one: word_preds = Lambda(lambda x: K.mean(x,axis=1))(word_level_preds),it works!
      3. Also you can define a custom layer to tackle this problem
      `class meanLayer(Layer):`
